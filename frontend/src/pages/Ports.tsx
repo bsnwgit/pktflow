@@ -383,7 +383,7 @@ function PortInventoryTable({ window, sampler_ip, site }: { window: string; samp
           value={search}
           onChange={e => setSearch(e.target.value)}
           placeholder="Filter by port, service, or protocol…"
-          className="bg-gray-800 border border-gray-700 text-white text-xs rounded-lg px-3 py-1.5 w-64 focus:outline-none focus:border-blue-500 placeholder:text-white"
+          className="bg-gray-800 border border-gray-700 text-white text-xs rounded-lg px-3 py-1.5 w-64 focus:outline-hidden focus:border-blue-500 placeholder:text-white"
         />
         <button onClick={() => setSearch('')} className="text-red-400 hover:text-red-300 transition-colors text-sm font-bold">✕</button>
         <span className="text-xs text-white">{filtered.length} ports</span>
@@ -560,7 +560,7 @@ export default function Ports() {
         <select
           value={samplerFilter}
           onChange={e => { setSamplerFilter(e.target.value); if (e.target.value) setSiteFilter('') }}
-          className="bg-gray-800 border border-gray-700 text-white text-xs rounded-lg px-2 py-1 focus:outline-none focus:border-blue-500"
+          className="bg-gray-800 border border-gray-700 text-white text-xs rounded-lg px-2 py-1 focus:outline-hidden focus:border-blue-500"
         >
           <option value="">All samplers</option>
           {samplers.map(s => (
@@ -573,7 +573,7 @@ export default function Ports() {
         <select
           value={siteFilter}
           onChange={e => { setSiteFilter(e.target.value); if (e.target.value) setSamplerFilter('') }}
-          className="bg-gray-800 border border-gray-700 text-white text-xs rounded-lg px-2 py-1 focus:outline-none focus:border-blue-500"
+          className="bg-gray-800 border border-gray-700 text-white text-xs rounded-lg px-2 py-1 focus:outline-hidden focus:border-blue-500"
         >
           <option value="">All sites</option>
           {sites.map(s => <option key={s} value={s}>{s}</option>)}

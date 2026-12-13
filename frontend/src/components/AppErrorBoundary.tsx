@@ -26,7 +26,7 @@ export default class AppErrorBoundary extends Component<Props, State> {
         <div className="flex items-center justify-center h-screen bg-gray-950 text-white p-6">
           <div className="max-w-lg space-y-3 text-center">
             <p className="text-lg font-semibold">Something went wrong</p>
-            <p className="text-sm text-gray-400 font-mono break-words">{this.state.error.message}</p>
+            <p className="text-sm text-gray-400 font-mono wrap-break-word">{this.state.error.message}</p>
             <button
               onClick={() => this.setState({ error: null })}
               className="text-xs text-gray-400 hover:text-white underline mt-2"

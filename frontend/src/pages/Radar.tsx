@@ -345,7 +345,7 @@ function RadarScope({
 
   const row = (on: boolean, onClick: () => void, swatch: JSX.Element, label: string) => (
     <button key={label} type="button" onClick={onClick}
-            className={`flex items-center gap-2 w-full text-left px-1 -mx-1 py-[1px] rounded transition-colors
+            className={`flex items-center gap-2 w-full text-left px-1 -mx-1 py-px rounded transition-colors
                         ${on ? 'bg-blue-500/20 text-white' : 'text-gray-400 hover:text-white hover:bg-blue-500/10'}`}>
       {swatch}<span className="truncate">{label}</span>
     </button>
@@ -454,7 +454,7 @@ function RadarScope({
       </svg>
 
       {/* scope tags */}
-      <div className="absolute top-2 left-2.5 text-[9px] font-mono uppercase tracking-[0.22em] text-gray-500 pointer-events-none">
+      <div className="absolute top-2 left-2.5 text-[9px] font-mono uppercase tracking-instrument text-gray-500 pointer-events-none">
         PPI · north up · log range
       </div>
       {!compact && (
@@ -498,7 +498,7 @@ function RadarScope({
               {usedArcs.map(a => row(
                 selection.lines.has(a.label!),
                 () => toggle('lines', a.label!),
-                <svg width="26" height="7" className="flex-shrink-0" aria-hidden="true">
+                <svg width="26" height="7" className="shrink-0" aria-hidden="true">
                   <line x1="0" y1="3.5" x2="26" y2="3.5" stroke={a.color} strokeWidth="2"
                         strokeDasharray={a.dash || undefined} />
                 </svg>,
@@ -514,7 +514,7 @@ function RadarScope({
               {legendSites.map(s => row(
                 selection.sites.has(s.name),
                 () => toggle('sites', s.name),
-                <span className="w-2.5 h-2.5 rounded-full flex-shrink-0"
+                <span className="w-2.5 h-2.5 rounded-full shrink-0"
                       style={{ background: s.fill_color, border: `1.5px solid ${s.stroke_color}` }} />,
                 s.display_name,
               ))}
@@ -530,7 +530,7 @@ function RadarScope({
                 return row(
                   selection.mappings.has(m.name),
                   () => toggle('mappings', m.name),
-                  <span className="w-2.5 h-2.5 rounded-full flex-shrink-0"
+                  <span className="w-2.5 h-2.5 rounded-full shrink-0"
                         style={{
                           background: site?.fill_color ?? config.defaultFill,
                           border: `1.5px solid ${site?.stroke_color ?? config.defaultStroke}`,
@@ -621,7 +621,7 @@ export function RadarCard({ timeWindow }: { timeWindow: string }) {
 
   return (
     <div className="bg-gray-900 rounded-xl border border-gray-800 p-4 flex flex-col h-full">
-      <div className="flex items-center justify-between mb-3 flex-shrink-0">
+      <div className="flex items-center justify-between mb-3 shrink-0">
         <h2 className="text-sm font-semibold text-white flex items-center gap-2">
           <RadarIcon size={14} className="text-blue-400" />
           Traffic Radar
@@ -654,7 +654,7 @@ export default function RadarPage() {
 
   return (
     <div className="flex flex-col h-full gap-3">
-      <div className="flex items-center justify-between flex-shrink-0">
+      <div className="flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2">
           <h1 className="text-xl font-semibold text-white">Radar</h1>
           <HelpButton title="Radar — How It Works">

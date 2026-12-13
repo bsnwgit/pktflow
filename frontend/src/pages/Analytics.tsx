@@ -352,7 +352,7 @@ function Empty({ msg }: { msg: string }) {
 function Card({ title, children, className = '' }: { title: string; children: React.ReactNode; className?: string }) {
   return (
     <div className={`bg-gray-900 rounded-xl border border-gray-800 p-4 flex flex-col ${className}`}>
-      <h2 className="text-sm font-semibold text-white mb-3 flex-shrink-0">{title}</h2>
+      <h2 className="text-sm font-semibold text-white mb-3 shrink-0">{title}</h2>
       <div className="flex-1 min-h-0">{children}</div>
     </div>
   )
@@ -402,7 +402,7 @@ export default function Analytics() {
   return (
     <div className="flex flex-col h-auto sm:h-full gap-4">
       {/* Header */}
-      <div className="flex items-center justify-between flex-shrink-0">
+      <div className="flex items-center justify-between shrink-0">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
             <h1 className="text-xl font-semibold text-white">Dashboard</h1>
@@ -442,7 +442,7 @@ export default function Analytics() {
 
 
       {/* Traffic Over Time + Historical Trend side by side */}
-      <div className="grid grid-cols-2 gap-4 flex-shrink-0">
+      <div className="grid grid-cols-2 gap-4 shrink-0">
         <Card title="Traffic Over Time">
           <div className="flex gap-2 mb-3">
             {(['bytes','packets','flow_count'] as const).map(m => (
