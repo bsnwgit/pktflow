@@ -387,7 +387,7 @@ export default function FlowExplorer() {
                 value={(filters as any)[key]}
                 onChange={set(key as keyof Filters)}
                 placeholder={placeholder}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                 onKeyDown={e => e.key === 'Enter' && search(1)}
               />
             </div>
@@ -416,7 +416,7 @@ export default function FlowExplorer() {
             <select
               value={filters.sampler_ip}
               onChange={set('sampler_ip')}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
             >
               <option value="">All</option>
               {devices.map(d => (
@@ -445,7 +445,7 @@ export default function FlowExplorer() {
               <select
                 value={filters.window}
                 onChange={set('window')}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               >
                 {['15m', '1h', '6h', '24h', '7d', '30d'].map(w => (
                   <option key={w} value={w}>{w}</option>
@@ -498,7 +498,7 @@ export default function FlowExplorer() {
               id="flows-per-page"
               value={pageSize}
               onChange={e => changePageSize(Number(e.target.value))}
-              className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-sky-500"
+              className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-sky-500"
             >
               {PAGE_SIZE_OPTIONS.map(size => (
                 <option key={size} value={size}>{size}</option>
@@ -516,7 +516,7 @@ export default function FlowExplorer() {
               value={tableFilter}
               onChange={e => setTableFilter(e.target.value)}
               placeholder="Filter by IP, port, proto…"
-              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 w-44 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 w-44 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
             />
             {tableFilter && <button onClick={() => setTableFilter('')} className="text-xs text-white hover:text-white">✕</button>}
             <p className="text-sm text-white ml-auto">

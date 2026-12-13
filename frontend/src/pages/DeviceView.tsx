@@ -308,7 +308,7 @@ function TopTalkersTable({ talkers, totalBytes, window, externalExpanded, onExte
           value={filter}
           onChange={e => setFilter(e.target.value)}
           placeholder="Filter by IP, port, or protocol…"
-          className="bg-gray-800 border border-gray-700 text-white text-xs rounded-lg px-3 py-1.5 w-64 focus:outline-none focus:border-blue-500 placeholder:text-white"
+          className="bg-gray-800 border border-gray-700 text-white text-xs rounded-lg px-3 py-1.5 w-64 focus:outline-hidden focus:border-blue-500 placeholder:text-white"
         />
         <button onClick={() => setFilter('')} className="text-red-400 hover:text-red-300 transition-colors text-sm font-bold">✕</button>
         <span className="text-xs text-white">{displayed.length} talkers</span>
@@ -813,7 +813,7 @@ export default function DeviceView() {
           <select
             value={selected}
             onChange={e => setSelected(e.target.value)}
-            className="bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500"
           >
             {devices.map(d => (
               <option key={d.sampler_ip} value={d.sampler_ip}>

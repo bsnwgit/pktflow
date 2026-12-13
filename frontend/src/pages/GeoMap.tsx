@@ -486,7 +486,7 @@ export function GeoPage() {
   return (
     <div className="flex flex-col h-full gap-3">
       {/* Header */}
-      <div className="flex items-center justify-between flex-shrink-0">
+      <div className="flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2">
           <h1 className="text-xl font-semibold text-white">Geo Map</h1>
           <HelpButton title="Geo Map — How It Works">
@@ -569,7 +569,7 @@ export function GeoMapCard({ timeWindow }: { timeWindow: string }) {
 
   return (
     <div className="bg-gray-900 rounded-xl border border-gray-800 p-4 flex flex-col h-full">
-      <div className="flex items-center justify-between mb-3 flex-shrink-0">
+      <div className="flex items-center justify-between mb-3 shrink-0">
         <h2 className="text-sm font-semibold text-white flex items-center gap-2">
           <MapPin size={14} className="text-blue-400" />
           Traffic Geo Map

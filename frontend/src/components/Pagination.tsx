@@ -15,7 +15,7 @@ export default function Pagination({ page, totalPages, onChange }: { page: numbe
   const blockEnd   = Math.min(blockStart + 4, totalPages)
   const pages = Array.from({ length: blockEnd - blockStart + 1 }, (_, i) => blockStart + i)
   const btn = (p: number) => clsx(
-    'text-xs min-w-[1.75rem] px-2 py-1 rounded-lg border transition-colors',
+    'text-xs min-w-7 px-2 py-1 rounded-lg border transition-colors',
     p === page
       ? 'bg-blue-600/30 border-blue-500 text-blue-200'
       : 'bg-gray-800 border-gray-700 text-gray-400 hover:text-white',

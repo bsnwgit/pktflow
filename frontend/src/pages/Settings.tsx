@@ -39,7 +39,7 @@ function TextInput({ value, onChange, placeholder = '', secret = false, mono = f
       value={value}
       onChange={e => onChange(e.target.value)}
       placeholder={placeholder}
-      className={`w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 ${mono ? 'font-mono' : ''}`}
+      className={`w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500 ${mono ? 'font-mono' : ''}`}
     />
   )
 }
@@ -52,7 +52,7 @@ function NumberInput({ value, onChange, min, max }: {
       type="number" min={min} max={max}
       value={value}
       onChange={e => onChange(parseInt(e.target.value) || 0)}
-      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
     />
   )
 }
@@ -76,7 +76,7 @@ function SelectInput({ value, onChange, options }: {
     <select
       value={value}
       onChange={e => onChange(e.target.value)}
-      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
     >
       {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
@@ -537,7 +537,7 @@ function CertTextarea({ value, onChange, rows = 4, placeholder = 'MIIDp…', sec
         onChange={e => onChange(e.target.value)}
         rows={rows}
         placeholder={placeholder}
-        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono resize-y"
+        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500 font-mono resize-y"
       />
       {dragging && (
         <div className="absolute inset-0 flex items-center justify-center rounded-lg pointer-events-none">
@@ -578,7 +578,7 @@ function MetadataPasteBox({ onParsed }: {
         onChange={e => handleChange(e.target.value)}
         rows={5}
         placeholder={'<md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" …>'}
-        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono resize-y"
+        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500 font-mono resize-y"
       />
       {status === 'ok'    && <p className="text-xs text-emerald-400">✓ {msg}</p>}
       {status === 'error' && <p className="text-xs text-red-400">✗ {msg}</p>}
@@ -746,7 +746,7 @@ function IntegrationFormModal({ integration, onClose, onSaved }: {
     }
   }
 
-  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500'
+  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500'
 
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50" onClick={onClose}>
@@ -1399,7 +1399,7 @@ export default function Settings() {
       {/* Security */}
       {tab === 'security' && (
         <div className="flex gap-4 items-start">
-          <div className="flex flex-col gap-1.5 w-48 flex-shrink-0">
+          <div className="flex flex-col gap-1.5 w-48 shrink-0">
             {SECURITY_TABS.filter(st => !st.adminOnly || isAdmin).map(st => (
               <button
                 key={st.id}
@@ -1562,7 +1562,7 @@ export default function Settings() {
       {/* Data */}
       {tab === 'data' && (
         <div className="flex gap-4 items-start">
-          <div className="flex flex-col gap-1.5 w-48 flex-shrink-0">
+          <div className="flex flex-col gap-1.5 w-48 shrink-0">
             {DATA_TABS.map(dt => (
               <button
                 key={dt.id}
@@ -2049,7 +2049,7 @@ export default function Settings() {
                   value={str('notify_webhook_payload_template')}
                   onChange={e => set('notify_webhook_payload_template', e.target.value)}
                   rows={4}
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                 />
               </Field>
               <SendTestButton channel="webhook" />
@@ -2375,7 +2375,7 @@ function SslPanel() {
         <div className="bg-gray-800 border border-gray-700 rounded-xl p-4 space-y-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-green-400 flex-shrink-0"></span>
+              <span className="w-2 h-2 rounded-full bg-green-400 shrink-0"></span>
               <span className="text-sm font-medium text-white">Certificate installed</span>
             </div>
             <span className={`text-xs font-medium ${expColor}`}>{expBadge}</span>
@@ -2391,7 +2391,7 @@ function SslPanel() {
         </div>
       ) : (
         <div className="flex items-center gap-2 text-sm text-white">
-          <span className="w-2 h-2 rounded-full bg-gray-600 flex-shrink-0"></span>
+          <span className="w-2 h-2 rounded-full bg-gray-600 shrink-0"></span>
           No certificate installed · running HTTP
         </div>
       )}
@@ -2422,7 +2422,7 @@ function SslPanel() {
               value={passphrase}
               onChange={e => setPassphrase(e.target.value)}
               placeholder="PFX passphrase"
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
             />
           </div>
           <div className="flex items-center gap-3">
@@ -2527,7 +2527,7 @@ function DeviceForm({ d, saving, error, onSave, onCancel }: {
                 value={form[key] as string}
                 onChange={e => f(key, e.target.value)}
                 placeholder={ph}
-                className="w-full bg-gray-900 border border-gray-700 rounded px-2 py-1.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+                className="w-full bg-gray-900 border border-gray-700 rounded px-2 py-1.5 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500"
               />
             </div>
           ))}
@@ -2544,7 +2544,7 @@ function DeviceForm({ d, saving, error, onSave, onCancel }: {
             value={form.notes}
             onChange={e => f('notes', e.target.value)}
             placeholder="Optional notes"
-            className="w-full bg-gray-900 border border-gray-700 rounded px-2 py-1.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="w-full bg-gray-900 border border-gray-700 rounded px-2 py-1.5 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500"
           />
         </div>
         {error && <p className="text-xs text-red-400 mb-2">{error}</p>}
@@ -2668,22 +2668,22 @@ function DevicesTab({ prefillIp = '' }: { prefillIp?: string }) {
           <div>
             <label className="block text-xs text-gray-400 mb-1">Name</label>
             <input value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Core Router"
-              className="w-full bg-gray-800 border border-gray-700 rounded px-2.5 py-1.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded px-2.5 py-1.5 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
           </div>
           <div>
             <label className="block text-xs text-gray-400 mb-1">Site</label>
             {knownSites.length > 0 ? (
               <select value={site} onChange={e => setSite(e.target.value)}
-                className="w-full bg-gray-800 border border-gray-700 rounded px-2.5 py-1.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500">
+                className="w-full bg-gray-800 border border-gray-700 rounded px-2.5 py-1.5 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500">
                 {knownSites.map(s => <option key={s} value={s}>{s}</option>)}
                 <option value="__custom__">Custom…</option>
               </select>
             ) : (
               <input value={customSite} onChange={e => setCustomSite(e.target.value)} placeholder="site name"
-                className="w-full bg-gray-800 border border-gray-700 rounded px-2.5 py-1.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded px-2.5 py-1.5 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
             )}
             {site === '__custom__' && (
-              <input value={customSite} onChange={e => setCustomSite(e.target.value)} placeholder="site name" className="mt-1 w-full bg-gray-800 border border-gray-700 rounded px-2.5 py-1.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+              <input value={customSite} onChange={e => setCustomSite(e.target.value)} placeholder="site name" className="mt-1 w-full bg-gray-800 border border-gray-700 rounded px-2.5 py-1.5 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
             )}
           </div>
         </div>
@@ -2772,7 +2772,7 @@ function DevicesTab({ prefillIp = '' }: { prefillIp?: string }) {
                       </p>
                     </div>
                     {registeringIp !== s.sampler_ip && (
-                      <div className="flex gap-2 flex-shrink-0">
+                      <div className="flex gap-2 shrink-0">
                         <button onClick={() => setRegisteringIp(s.sampler_ip)}
                           className="text-xs bg-blue-600 hover:bg-blue-500 text-white rounded px-3 py-1.5 transition-colors">
                           Register
@@ -2847,7 +2847,7 @@ function DevicesTab({ prefillIp = '' }: { prefillIp?: string }) {
             value={deviceFilter}
             onChange={e => setDeviceFilter(e.target.value)}
             placeholder="Filter devices…"
-            className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-600 w-40 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-600 w-40 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
           />
           {deviceFilter && <button onClick={() => setDeviceFilter('')} className="text-xs text-white hover:text-white">✕</button>}
           <button onClick={handleCsvExport} disabled={csvExporting} className="text-xs text-white hover:text-white border border-gray-700 hover:border-gray-500 rounded-lg px-3 py-2 transition-colors disabled:opacity-50">
@@ -3075,7 +3075,7 @@ function ApiKeysTab({ lucidToken, onLucidChange, lucidSave }: {
     }
   }
 
-  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono'
+  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500 font-mono'
 
   return (
     <div className="space-y-6">
@@ -3264,12 +3264,12 @@ function UserModal({ user, onClose, onSaved }: UserModalProps) {
           <div>
             <label className="text-xs text-white block mb-1">Username</label>
             <input value={form.username} onChange={e => set('username', e.target.value)} required
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           <div>
             <label className="text-xs text-white block mb-1">Email</label>
             <input type="email" value={form.email} onChange={e => set('email', e.target.value)} required
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           <div>
             <label className="text-xs text-white block mb-1">
@@ -3277,12 +3277,12 @@ function UserModal({ user, onClose, onSaved }: UserModalProps) {
             </label>
             <input type="password" value={form.password} onChange={e => set('password', e.target.value)}
               placeholder={editing ? '••••••••' : 'Required'}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           <div>
             <label className="text-xs text-white block mb-1">Role</label>
             <select value={form.role} onChange={e => set('role', e.target.value)}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500">
               {ROLES.map(r => <option key={r} value={r}>{r}</option>)}
             </select>
           </div>
@@ -3335,12 +3335,12 @@ function ResetPasswordModal({ user, onClose }: ResetPwProps) {
           <div>
             <label className="text-xs text-white block mb-1">New Password</label>
             <input type="password" value={pw} onChange={e => setPw(e.target.value)} required autoFocus
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           <div>
             <label className="text-xs text-white block mb-1">Confirm Password</label>
             <input type="password" value={confirmPw} onChange={e => setConfirmPw(e.target.value)} required
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           {err && <p className="text-red-400 text-xs">{err}</p>}
           <div className="flex justify-end gap-3 pt-2">
@@ -3359,7 +3359,7 @@ function ResetPasswordModal({ user, onClose }: ResetPwProps) {
 // ── Shared Geo Map helpers ────────────────────────────────────────────────────
 function LineSvg({ color, dash }: { color: string; dash: string }) {
   return (
-    <svg width="36" height="10" className="flex-shrink-0">
+    <svg width="36" height="10" className="shrink-0">
       <line x1="2" y1="5" x2="34" y2="5" stroke={color} strokeWidth="2"
         strokeDasharray={dash || undefined} />
     </svg>
@@ -3417,7 +3417,7 @@ function SitesSection({ isAdmin }: { isAdmin: boolean }) {
     setShowAdd(true)
   }
 
-  const inp = 'bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500'
+  const inp = 'bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500'
 
   return (
     <div className="space-y-3">
@@ -3450,12 +3450,12 @@ function SitesSection({ isAdmin }: { isAdmin: boolean }) {
             <div>
               <label className="block text-xs text-gray-400 mb-1">Key (stored)</label>
               <input placeholder="e.g. corporate" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white font-mono placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white font-mono placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label className="block text-xs text-gray-400 mb-1">Display Name</label>
               <input placeholder="e.g. Corporate" value={form.display_name} onChange={e => setForm(f => ({ ...f, display_name: e.target.value }))}
-                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label className="block text-xs text-gray-400 mb-1">Fill Color</label>
@@ -3500,7 +3500,7 @@ function SitesSection({ isAdmin }: { isAdmin: boolean }) {
           <div>
             <label className="block text-xs text-gray-400 mb-1">IP/CIDR (comma-separated, optional)</label>
             <input placeholder="e.g. 203.0.113.4,198.51.100.0/24" value={form.ip_cidr} onChange={e => setForm(f => ({ ...f, ip_cidr: e.target.value }))}
-              className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white font-mono placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white font-mono placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
           </div>
           {error && <p className="text-xs text-red-400">{error}</p>}
           <div className="flex gap-3">
@@ -3544,7 +3544,7 @@ function SitesSection({ isAdmin }: { isAdmin: boolean }) {
                         className="w-8 h-8 rounded cursor-pointer bg-transparent border-0 p-0" title="Fill" />
                       <input type="color" value={editForm.stroke_color} onChange={e => setEditForm(f => ({ ...f, stroke_color: e.target.value }))}
                         className="w-8 h-8 rounded cursor-pointer bg-transparent border-0 p-0" title="Stroke" />
-                      <div className="w-6 h-6 rounded-full border-2 flex-shrink-0"
+                      <div className="w-6 h-6 rounded-full border-2 shrink-0"
                         style={{ background: editForm.fill_color, borderColor: editForm.stroke_color }} />
                     </div>
                   </td>
@@ -3588,7 +3588,7 @@ function SitesSection({ isAdmin }: { isAdmin: boolean }) {
                   <td className="px-4 py-2.5 font-mono text-xs text-gray-400">{s.ip_cidr || '—'}</td>
                   <td className="px-4 py-2.5">
                     <div className="flex items-center gap-2">
-                      <div className="w-5 h-5 rounded-full border-2 flex-shrink-0"
+                      <div className="w-5 h-5 rounded-full border-2 shrink-0"
                         style={{ background: s.fill_color, borderColor: s.stroke_color }} />
                       <span className="text-xs text-gray-400 font-mono">{s.fill_color}</span>
                     </div>
@@ -3685,7 +3685,7 @@ function LineStylesSection({ isAdmin }: { isAdmin: boolean }) {
     } catch {}
   }
 
-  const inp = 'bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500'
+  const inp = 'bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500'
 
   return (
     <div className="space-y-3">
@@ -3715,12 +3715,12 @@ function LineStylesSection({ isAdmin }: { isAdmin: boolean }) {
             <div>
               <label className="block text-xs text-gray-400 mb-1">Key (stored)</label>
               <input placeholder="e.g. ipsec_line" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white font-mono placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white font-mono placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label className="block text-xs text-gray-400 mb-1">Label</label>
               <input placeholder="e.g. Dotted (Purple)" value={form.label} onChange={e => setForm(f => ({ ...f, label: e.target.value }))}
-                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label className="block text-xs text-gray-400 mb-1">Color</label>
@@ -3733,7 +3733,7 @@ function LineStylesSection({ isAdmin }: { isAdmin: boolean }) {
             <div>
               <label className="block text-xs text-gray-400 mb-1">Dash Pattern (SVG)</label>
               <input placeholder="10,5 (blank = solid)" value={form.dash_pattern} onChange={e => setForm(f => ({ ...f, dash_pattern: e.target.value }))}
-                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white font-mono placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white font-mono placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
             </div>
           </div>
           {error && <p className="text-xs text-red-400">{error}</p>}
@@ -3791,7 +3791,7 @@ function LineStylesSection({ isAdmin }: { isAdmin: boolean }) {
                   <td className="px-4 py-2.5 text-white">{s.label}</td>
                   <td className="px-4 py-2.5">
                     <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 rounded-sm flex-shrink-0" style={{ background: s.color_hex }} />
+                      <div className="w-3 h-3 rounded-sm shrink-0" style={{ background: s.color_hex }} />
                       <LineSvg color={s.color_hex} dash={s.dash_pattern} />
                       <span className="text-xs text-gray-400 font-mono">{s.color_hex}</span>
                     </div>
@@ -3859,7 +3859,7 @@ const CATEGORY_BADGE: Record<string, string> = {
 }
 
 const DragHandle = () => (
-  <svg className="w-4 h-4 text-gray-600 cursor-grab active:cursor-grabbing flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+  <svg className="w-4 h-4 text-gray-600 cursor-grab active:cursor-grabbing shrink-0" viewBox="0 0 24 24" fill="currentColor">
     <circle cx="9" cy="6" r="1.5" /><circle cx="15" cy="6" r="1.5" />
     <circle cx="9" cy="12" r="1.5" /><circle cx="15" cy="12" r="1.5" />
     <circle cx="9" cy="18" r="1.5" /><circle cx="15" cy="18" r="1.5" />
@@ -4002,7 +4002,7 @@ function NatMappingsSection({ isAdmin }: { isAdmin: boolean }) {
     } catch { load() }
   }
 
-  const inp = 'w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500'
+  const inp = 'w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-hidden focus:ring-1 focus:ring-blue-500'
 
   return (
     <div className="space-y-6">
@@ -4046,20 +4046,20 @@ function NatMappingsSection({ isAdmin }: { isAdmin: boolean }) {
               <label className="block text-xs text-gray-400 mb-1">Name</label>
               <input placeholder="e.g. Site A" value={form.name}
                 onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label className="block text-xs text-gray-400 mb-1">Site</label>
               <select value={form.site_key} onChange={e => setForm(f => ({ ...f, site_key: e.target.value }))}
                 onFocus={refreshSites}
-                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500">
                 {siteOptions.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
             </div>
             <div>
               <label className="block text-xs text-gray-400 mb-1">Category</label>
               <select value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value as 'wan' | 'vpn' }))}
-                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500">
                 <option value="wan">WAN</option>
                 <option value="vpn">VPN</option>
               </select>
@@ -4068,25 +4068,25 @@ function NatMappingsSection({ isAdmin }: { isAdmin: boolean }) {
               <label className="block text-xs text-gray-400 mb-1">Private CIDR or IP</label>
               <input placeholder="e.g. 10.42.0.0/16" value={form.private_cidr}
                 onChange={e => setForm(f => ({ ...f, private_cidr: e.target.value }))}
-                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 font-mono focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label className="block text-xs text-gray-400 mb-1">Public/External CIDR or IP</label>
               <input placeholder="e.g. 203.0.113.10/32" value={form.public_cidr}
                 onChange={e => setForm(f => ({ ...f, public_cidr: e.target.value }))}
-                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 font-mono focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label className="block text-xs text-gray-400 mb-1">Destination CIDR/IP (optional)</label>
               <input placeholder="e.g. 203.0.113.1,203.0.113.9" value={form.dst_cidrs ?? ''}
                 onChange={e => setForm(f => ({ ...f, dst_cidrs: e.target.value || null }))}
-                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 font-mono focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label className="block text-xs text-gray-400 mb-1">Destination Port (optional)</label>
               <input placeholder="e.g. 53,8000-9000" value={form.dst_ports ?? ''}
                 onChange={e => setForm(f => ({ ...f, dst_ports: e.target.value || null }))}
-                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 font-mono focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
             </div>
             <div className="flex items-center gap-2 pt-5">
               <input type="checkbox" id="nm_legend" checked={form.show_in_legend} onChange={e => setForm(f => ({ ...f, show_in_legend: e.target.checked }))}
@@ -4371,7 +4371,7 @@ function TrafficRulesSection({ isAdmin }: { isAdmin: boolean }) {
     } catch { load() }
   }
 
-  const inp = 'w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-blue-500'
+  const inp = 'w-full bg-gray-700 border border-gray-600 rounded px-2 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-hidden focus:ring-1 focus:ring-blue-500'
 
   return (
     <div className="space-y-6">
@@ -4407,13 +4407,13 @@ function TrafficRulesSection({ isAdmin }: { isAdmin: boolean }) {
               <label className="block text-xs text-gray-400 mb-1">Name</label>
               <input placeholder="e.g. DNS - Cloudflare/Quad9" value={form.name}
                 onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label className="block text-xs text-gray-400 mb-1">NAT Mapping</label>
               <select value={form.nat_mapping_id ?? ''} onChange={e => setForm(f => ({ ...f, nat_mapping_id: e.target.value ? Number(e.target.value) : null }))}
                 onFocus={refreshMappings}
-                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500">
                 <option value="">Any</option>
                 {mappings.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
               </select>
@@ -4421,7 +4421,7 @@ function TrafficRulesSection({ isAdmin }: { isAdmin: boolean }) {
             <div>
               <label className="block text-xs text-gray-400 mb-1">Line Style</label>
               <select value={form.line_style_id ?? ''} onChange={e => setForm(f => ({ ...f, line_style_id: e.target.value ? Number(e.target.value) : null }))}
-                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500">
                 <option value="">— none —</option>
                 {lineStyles.map(ls => <option key={ls.id} value={ls.id}>{ls.label}</option>)}
               </select>
@@ -4443,11 +4443,11 @@ function TrafficRulesSection({ isAdmin }: { isAdmin: boolean }) {
               {addDestMode === 'cidr' ? (
                 <input placeholder="e.g. 203.0.113.1, 203.0.113.9" value={form.dst_cidrs ?? ''}
                   onChange={e => setForm(f => ({ ...f, dst_cidrs: e.target.value }))}
-                  className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 font-mono focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
               ) : (
                 <select value={form.dst_site_key ?? ''} onChange={e => setForm(f => ({ ...f, dst_site_key: e.target.value || null }))}
                   onFocus={refreshSites}
-                  className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500">
                   <option value="">— pick a site —</option>
                   {siteOptions.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
                 </select>
@@ -4457,7 +4457,7 @@ function TrafficRulesSection({ isAdmin }: { isAdmin: boolean }) {
               <label className="block text-xs text-gray-400 mb-1">Destination Ports (optional, comma-separated, ranges OK)</label>
               <input placeholder="e.g. 53, 8000-9000" value={form.dst_ports ?? ''}
                 onChange={e => setForm(f => ({ ...f, dst_ports: e.target.value }))}
-                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 font-mono focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
             </div>
           </div>
           <p className="text-xs text-gray-500">At least one filter is required. List multiple values separated by commas (e.g. "203.0.113.1, 203.0.113.9" or "53, 8000-9000"). Leave Destination blank to match any destination on that port; leave Ports blank to match any port; leave both blank (with a NAT Mapping picked) to make this the default/catch-all for that mapping — put it below any more specific rules for the same mapping.</p>
@@ -4679,7 +4679,7 @@ function UsersTab() {
             value={userFilter}
             onChange={e => setUserFilter(e.target.value)}
             placeholder="Filter users…"
-            className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-600 w-40 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-600 w-40 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
           />
           {userFilter && <button onClick={() => setUserFilter('')} className="text-xs text-white hover:text-white">✕</button>}
           <button onClick={() => setModal('create')}

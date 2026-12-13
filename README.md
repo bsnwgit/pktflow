@@ -177,6 +177,7 @@ React Dashboard (served by FastAPI, same port)
 | ClickHouse | 24.x+ (installed by `install.sh` from the official apt repo) | |
 | Node.js | 20.x LTS | Frontend build only, not installed by `install.sh` |
 | npm | 10+ | Frontend build only |
+| Browser | Safari 16.4+, Chrome 111+ or Firefox 128+ | Required by Tailwind CSS 4 |
 | System packages | `python3-venv`, `python3-pip`, `libxmlsec1-dev`, `libxmlsec1-openssl`, `libxml2-dev`, `pkg-config`, `gcc`, `curl`, `ca-certificates`, `gnupg`, `apt-transport-https` | Installed by `install.sh`; `libxmlsec1*`/`pkg-config`/`gcc` are required to build `python3-saml`'s xmlsec bindings |
 
 Node.js is not installed by `install.sh` — install it yourself before the frontend build step, e.g. via [NodeSource](https://github.com/nodesource/distributions):

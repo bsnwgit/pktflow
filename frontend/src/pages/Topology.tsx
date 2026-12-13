@@ -1329,7 +1329,7 @@ export default function Topology() {
         </div>
 
         <select value={sampler} onChange={e => setSampler(e.target.value)}
-          className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+          className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500">
           <option value="">All samplers</option>
           {devices.map(d => (
             <option key={d.sampler_ip} value={d.sampler_ip}>{(() => { const n = deviceNames.get(d.sampler_ip) || d.sampler_name; return n ? `${n} (${d.sampler_ip})` : d.sampler_ip; })()}</option>
@@ -1338,7 +1338,7 @@ export default function Topology() {
 
         <input value={minBytes} onChange={e => setMinBytes(e.target.value)}
           placeholder="Min bytes (noise filter)"
-          className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 w-44 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 w-44 focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
 
         <button onClick={load} disabled={loading}
           className="bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-sm font-medium rounded-lg px-4 py-1.5 transition-colors">
